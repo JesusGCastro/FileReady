@@ -6,20 +6,27 @@
     <title>FileReady AI - Verificación Inteligente para Imprentas</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
-    
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QN2XG0WKYS"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      // Tu ID de medición real
+      gtag('config', 'G-QN2XG0WKYS');
+    </script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
                     colors: {
                         brand: {
-                            dark: '#0f172a', // Azul oscuro profundo para fondo
-                            darker: '#020617', // Casi negro
-                            blue: '#0ea5e9', // Cian similar al cerebro del logo
-                            lime: '#84cc16', // Verde lima del logo
+                            dark: '#0f172a',
+                            darker: '#020617',
+                            blue: '#0ea5e9',
+                            lime: '#84cc16',
                             limehover: '#65a30d',
                         }
                     },
@@ -34,17 +41,14 @@
     </script>
 
     <style>
-        /* Estilos base futuristas */
         body {
-            background-color: #020617; /* Fondo oscuro */
-            color: #e2e8f0; /* Texto claro */
+            background-color: #020617;
+            color: #e2e8f0;
             background-image: 
                 radial-gradient(circle at 10% 20%, rgba(14, 165, 233, 0.08) 0%, transparent 20%),
                 radial-gradient(circle at 90% 80%, rgba(132, 204, 22, 0.08) 0%, transparent 20%);
             background-attachment: fixed;
         }
-
-        /* Clase para el texto con degradado del logo */
         .brand-gradient-text {
             background: linear-gradient(to right, #0ea5e9, #84cc16);
             -webkit-background-clip: text;
@@ -52,8 +56,6 @@
             background-clip: text;
             font-weight: 900;
         }
-
-        /* Botón principal (Conservando tu estilo base pero adaptado) */
         .btn-primary { 
             background-color: #65a30d; 
             color: white; 
@@ -65,8 +67,6 @@
             transform: scale(1.05) translateY(-2px);
             box-shadow: 0 10px 25px -5px rgba(132, 204, 22, 0.7), 0 0 30px -5px rgba(132, 204, 22, 0.5) inset;
         }
-
-        /* Efecto Glassmorphism para las tarjetas */
         .glass-card {
             background: rgba(255, 255, 255, 0.03);
             backdrop-filter: blur(10px);
@@ -74,8 +74,6 @@
             border: 1px solid rgba(255, 255, 255, 0.05);
             box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
         }
-
-        /* Efecto 3D Hover para las tarjetas */
         .hover-3d {
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             transform-style: preserve-3d;
@@ -86,19 +84,15 @@
             border-color: rgba(14, 165, 233, 0.3);
             box-shadow: -5px 5px 20px rgba(14, 165, 233, 0.2), 5px -5px 20px rgba(132, 204, 22, 0.2);
         }
-        
-        /* Contenedor de video holográfico */
         .holo-container {
              box-shadow: 0 0 20px rgba(14, 165, 233, 0.4), 0 0 60px rgba(132, 204, 22, 0.2);
              border: 1px solid rgba(14, 165, 233, 0.3);
              animation: pulse-glow 4s infinite alternate;
         }
-
         @keyframes pulse-glow {
             0% { box-shadow: 0 0 20px rgba(14, 165, 233, 0.4), 0 0 60px rgba(132, 204, 22, 0.2); border-color: rgba(14, 165, 233, 0.3); }
             100% { box-shadow: 0 0 30px rgba(14, 165, 233, 0.6), 0 0 80px rgba(132, 204, 22, 0.4); border-color: rgba(132, 204, 22, 0.5); }
         }
-
     </style>
 </head>
 <body class="antialiased overflow-x-hidden">
@@ -141,7 +135,7 @@
             <a href="https://wa.me/5216440000000?text=Hola,%20me%20interesa%20conocer%20más%20sobre%20FileReady%20AI" 
                target="_blank"
                class="btn-primary px-8 py-4 rounded-xl text-lg font-bold flex items-center gap-3 group w-full md:w-auto justify-center"
-               onclick="trackClick()">
+               onclick="trackClick('boton_hero_mas_info')"> 
                <span>👉 Me interesa conocer más</span>
                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -154,15 +148,14 @@
    <section class="relative z-10 max-w-5xl mx-auto px-4 py-12 flex flex-col items-center">
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-96 bg-brand-blue/20 blur-[100px] -z-10 rounded-full"></div>
         
-        <div class="relative w-full max-w-[320px] mx-auto"> <div class="holo-container relative aspect-[9/16] bg-brand-darker rounded-[2rem] overflow-hidden border-4 border-gray-800 shadow-2xl">
+        <div class="relative w-full max-w-[320px] mx-auto"> 
+            <div class="holo-container relative aspect-[9/16] bg-brand-darker rounded-[2rem] overflow-hidden border-4 border-gray-800 shadow-2xl">
                 <video class="w-full h-full object-cover" controls poster="ruta-a-tu-imagen-portada.jpg">
                     <source src="resources/FileReady.mp4" type="video/mp4">
                     Tu navegador no soporta video.
                 </video>
-                
                 <div class="absolute top-0 right-0 w-full h-full bg-gradient-to-bl from-white/5 to-transparent pointer-events-none"></div>
             </div>
-
             <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-3/4 h-4 bg-black/50 blur-lg rounded-full"></div>
         </div>
 
@@ -178,34 +171,29 @@
                 <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">El futuro de la pre-impresión</h2>
                 <p class="text-gray-400 max-w-xl mx-auto">Potenciado por IA para eliminar los cuellos de botella en tu flujo de trabajo.</p>
             </div>
-            
             <div class="grid md:grid-cols-3 gap-8">
-                
                 <div class="glass-card p-8 rounded-2xl hover-3d group">
                     <div class="w-14 h-14 bg-red-500/10 rounded-xl flex items-center justify-center mb-6 text-red-500 group-hover:text-red-400 group-hover:bg-red-500/20 transition-colors shadow-[0_0_20px_rgba(239,68,68,0.2)]">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
                     <h3 class="text-xl font-bold mb-3 text-white">Cero Errores Técnicos</h3>
-                    <p class="text-gray-400 leading-relaxed">La IA escanea el archivo detectando baja resolución, sangrías faltantes y perfiles de color erróneos al instante. Adiós impresiones pixeladas.</p>
+                    <p class="text-gray-400 leading-relaxed">La IA escanea el archivo detectando baja resolución, sangrías faltantes y perfiles de color erróneos al instante.</p>
                 </div>
-
                 <div class="glass-card p-8 rounded-2xl hover-3d group relative">
                     <div class="absolute inset-0 bg-brand-blue/5 rounded-2xl -z-10 blur-xl group-hover:bg-brand-blue/10 transition-all"></div>
                     <div class="w-14 h-14 bg-brand-blue/10 rounded-xl flex items-center justify-center mb-6 text-brand-blue group-hover:text-cyan-300 group-hover:bg-brand-blue/20 transition-colors shadow-[0_0_20px_rgba(14,165,233,0.3)]">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                     </div>
                     <h3 class="text-xl font-bold mb-3 text-white">Ahorro de Tiempo Masivo</h3>
-                    <p class="text-gray-400 leading-relaxed">Reduce el tiempo de pre-impresión hasta en un 40%. Deja que el sistema corrija y prepare el archivo automáticamente por ti.</p>
+                    <p class="text-gray-400 leading-relaxed">Reduce el tiempo de pre-impresión hasta en un 40%. Deja que el sistema corrija y prepare el archivo automáticamente.</p>
                 </div>
-
                 <div class="glass-card p-8 rounded-2xl hover-3d group">
                     <div class="w-14 h-14 bg-purple-500/10 rounded-xl flex items-center justify-center mb-6 text-purple-500 group-hover:text-purple-400 group-hover:bg-purple-500/20 transition-colors shadow-[0_0_20px_rgba(168,85,247,0.2)]">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                     </div>
                     <h3 class="text-xl font-bold mb-3 text-white">Vista Previa Realista 3D</h3>
-                    <p class="text-gray-400 leading-relaxed">Muestra al cliente cómo quedará su diseño aplicado en el producto final (taza, playera, lona) antes de gastar material.</p>
+                    <p class="text-gray-400 leading-relaxed">Muestra al cliente cómo quedará su diseño aplicado en el producto final antes de gastar material.</p>
                 </div>
-
             </div>
         </div>
     </section>
@@ -223,7 +211,7 @@
             <a href="https://wa.me/5216440000000?text=Hola,%20me%20interesa%20conocer%20más%20sobre%20FileReady%20AI%20Beta" 
                target="_blank"
                class="btn-primary px-10 py-5 rounded-xl text-xl font-bold inline-flex items-center gap-3 transform hover:scale-105 transition-all duration-300"
-               onclick="trackClick()">
+               onclick="trackClick('boton_acceso_anticipado')">
                 Quiero acceso anticipado
                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -243,17 +231,25 @@
     </footer>
 
     <script>
-        function trackClick() {
-            console.log("Nuevo cliente interesado hizo clic (Diseño Futurista).");
-            // Aquí podrías agregar Google Analytics / Pixel de Meta
+        // Lógica para enviar el evento a Google Analytics
+        function trackClick(buttonName) {
+            console.log("Clic registrado: " + buttonName);
+
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'click_whatsapp', {
+                    'event_category': 'conversion',
+                    'event_label': buttonName,
+                    'value': 1
+                });
+            } else {
+                console.log("Google Analytics no ha cargado aún (puede ser por adblocker).");
+            }
         }
 
-        // Pequeño script para un efecto de paralaje suave en el mouse (opcional)
+        // Efecto visual (sin cambios)
         document.addEventListener('mousemove', (e) => {
             const x = e.clientX / window.innerWidth;
             const y = e.clientY / window.innerHeight;
-            
-            // Mueve ligeramente el fondo de luz
             const bgGradient = document.querySelector('.bg-hero-gradient');
             if(bgGradient) {
                 bgGradient.style.transform = `translate(${x * -30}px, ${y * -30}px)`;
